@@ -122,3 +122,10 @@ Content author (Markdown + HTML)
 - **Next:** Verify live site on mobile and keyboard, get actual peer feedback, link a documented change/retest, and cross-link the separate programming research site.
 
 Course instructions: https://kaw393939.github.io/is218-studio/projects/portfolio.html
+
+
+## Review 2 — First working slice (November 29, 2026)
+
+[Portfolio draft](https://anabhayana.github.io/is218-career-research/portfolio/) uses one semantic HTML content tree with two CSS layouts: A, newspaper front page grid; B, linear editorial digest. Both have the same project, résumé and profile content. A emphasizes scanability; B emphasizes reading order. Latest owner-supplied résumé is the source for professional facts; personal contact details omitted. Creative case study is in progress; group case study is pending confirmed scenario and repository. [Creative research](https://anabhayana.github.io/is218-career-research/creative-research/) is now linked. Earlier plan statuses above are historical.
+
+Changed: created portfolio and navigation links. Checked: source files committed; live deployment, browser interaction, mobile and keyboard checks not yet verified. Next: real classmate finds projects, résumé and profiles in both layouts, records an observed issue, then retries after a linked fix. Private career reflection belongs in Canvas. AI assisted implementation; owner must review content and explain layout tradeoffs.
