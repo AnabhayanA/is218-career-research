@@ -129,7 +129,29 @@
         establish that our game is accessible or performs well. The owner must review the proposed
         scope and run the planned checks. No audio was used. Peer feedback is pending.
       </p>
-      <h2>Project links</h2>
+      <h2 id="spec">Review 2 — Creative SPEC</h2>
+<p><strong>Updated November 30, 2026 · Planning only.</strong> Iron Flight is a browser-based third-person training game for casual players on desktop and phone. The proposed scope is one ground-to-flight mission, not a full open-world game. The owner chose the game previously; confirmation of this bounded scope is pending.</p>
+<h2>Five user stories and acceptance criteria</h2>
+<p>1. Register and sign in: valid credentials establish a session; invalid credentials are rejected.</p>
+<p>2. Play: walk on the ground, take flight and complete one training objective using understandable controls.</p>
+<p>3. Save: store one validated mission result for the signed-in player; duplicate submissions are rejected.</p>
+<p>4. Private history: show only the signed-in player's saved scores and dates.</p>
+<p>5. Account maintenance: update a display name of 1–40 characters; invalid names are rejected.</p>
+<h2>Architecture and tool choices</h2>
+<p>Browser HUD and Three.js render the Blender GLB model; Node HTTP API handles authentication, mission results and account updates; SQLite stores users and mission records on persistent server disk. Retain the existing Node prototype rather than rewrite it in Flask. SQLite is simpler for one server than PostgreSQL; multi-instance hosting may need PostgreSQL. GitHub Pages hosts research only; a persistent Node host is needed for the game API. Hosting provider and cost are not confirmed.</p>
+<p>Data flow: browser → HTTPS API → authentication and mission/account services → SQLite repository. Users have an ID, unique email, password hash and display name. Mission records contain owner ID, score, date and unique completion token. A user has many mission records.</p>
+<p>Pattern comparison: Strategy objects could isolate ground and flight behavior and help add modes later. Simple conditionals are easier to understand for one mission; choose those initially. Separate routes, authentication and persistence by responsibility; inject the repository for testability.</p>
+<h2>Server security and privacy</h2>
+<p>Use salted scrypt password hashes, server-side sessions, HttpOnly/Secure/SameSite cookies over HTTPS, session rotation and logout expiration. Validate input, parameterize SQL, protect writes against CSRF and derive ownership from the session rather than browser-supplied IDs. Use one-time mission tokens and validate objective events and score bounds server-side; browser events cannot prove fair play, so no competitive leaderboard. Keep secrets outside Git, avoid credential logs, use fictional test accounts and verify database persistence after restart.</p>
+<h2>Planned checks — not run</h2>
+<p>Unit (node:test): accept integer scores 0–100 and valid names; reject invalid scores and empty names. Integration (temporary SQLite): Alice saves score 50; Bob cannot access Alice's record; unauthenticated writes return 401; replay fails; saved record survives restart.</p>
+<p>Keyboard (manual and planned Playwright): register, navigate with Tab, see focus, use keyboard movement and camera alternatives, pause and exit without a trap. Phone: test 390×844 viewport and a real touch device; controls should fit and permit mission completion without horizontal scrolling. End-to-end: sign in, play, save, history, update account and logout. Privacy: verify cross-account isolation. All checks remain planned.</p>
+<p>Measure median FPS over a 60-second mission with requestAnimationFrame timing and browser performance tools. Target at least 30 FPS on a documented device; record device, browser and result after testing. No performance result claimed.</p>
+<h2>AI review, scope and classmate feedback</h2>
+<p>AI reviewed the existing research and suggested the five bounded stories above. Keep the ground-first game and defer city expansion, multiplayer and additional suits; owner confirmation of the bounded scope is pending. The November 30 revision clarifies the account journey, architecture and expected checks. This revision is AI-assisted, not a response to classmate feedback.</p>
+<p><a href="https://github.com/AnabhayanA/iron-flight-game/issues/1">Classmate feedback issue</a> — actual classmate response, owner decision and feedback-driven revision pending. Ask a classmate to review the stories, identify one confusing requirement, then record the response and linked revision.</p>
+<p><a href="../#research">Separate career research site</a> · <a href="https://github.com/AnabhayanA/iron-flight-game/blob/main/docs/SPEC.md">Full repository SPEC</a></p>
+<h2>Project links</h2>
       <p>
         <a href="https://github.com/AnabhayanA/iron-flight-game/blob/main/docs/SPEC.md"
           >Project plan</a
