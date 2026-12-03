@@ -5,63 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Alternative layout evidence — Portfolio | The Engineering Journal</title>
     <style>
-      :root {
-        background: #fff;
-        color: #121212;
-        font:
-          17px/1.55 Georgia,
-          "Times New Roman",
-          serif;
-        --rule: #d5d5d5;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      body {
-        max-width: 1160px;
-        margin: auto;
-        padding: 0 28px;
-      }
-      a {
-        color: inherit;
-        text-underline-offset: 4px;
-      }
-      a:hover {
-        color: #666;
-      }
-      a:focus-visible,
-      button:focus-visible {
-        outline: 3px solid #9c272b;
-        outline-offset: 4px;
-      }
-      header {
-        text-align: center;
-        padding-top: 20px;
-      }
-      header h1 {
-        font-size: clamp(2.4rem, 7.4vw, 6rem);
-        line-height: 1;
-        letter-spacing: -0.075em;
-        margin: 18px 0 8px;
-      }
-      header > p {
-        font: 12px Arial;
-        letter-spacing: 0.18em;
-        text-transform: uppercase;
-        margin: 12px 0 22px;
-      }
-      nav {
-        border-block: 1px solid #121212;
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 30px;
-        padding: 14px;
-        font: 600 13px Arial;
-      }
-      nav a {
-        text-decoration: none;
-      }
       small,
       .kicker {
         font: 700 11px Arial;
@@ -114,7 +57,7 @@
         gap: 40px;
         align-items: end;
       }
-      .intro h2 {
+      .intro h1 {
         font-size: clamp(3rem, 7vw, 6rem);
         margin: 12px 0 0;
       }
@@ -219,9 +162,6 @@
           border-right: 0;
           border-top: 1px solid var(--rule);
         }
-        nav {
-          gap: 15px;
-        }
         .layout-control {
           justify-content: flex-start;
         }
@@ -233,27 +173,40 @@
       }
     </style>
     <link rel="stylesheet" href="../journal.css" />
+    <link rel="stylesheet" href="../site.css" />
+    <script defer src="../portfolio/navigation.js" data-home="../"></script>
   </head>
   <body class="digest">
-    <header class="journal-header">
-      <div class="journal-meta">
-        <span>Newark, NJ · Independent student edition</span><span>Fall 2026</span>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time><span>Newark, NJ</span></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../about/#experience">R&eacute;sum&eacute;</a>
+        </div>
       </div>
-      <div class="journal-name"><a href="../">The Engineering Journal.</a></div>
-      <p class="journal-tag">Technology · Careers · Community</p>
-      <nav aria-label="Main navigation">
-        <a href="../">Home</a><a href="../portfolio/#projects" aria-current="page">Projects</a
-        ><a href="../portfolio/#resume">Résumé</a><a href="../#research">Career research</a
-        ><a href="../creative-research/">Creative research</a
-        ><a href="../portfolio/#profiles">Profiles</a>
-      </nav>
+      <a class="publication-name" href="../">Anabhayan Ahruran</a>
     </header>
-    <main id="main">
-      <p class="kicker">Review 2 evidence only · <a href="./">Return to main portfolio</a></p>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../portfolio/" aria-current="location">Technology</a>
+          <a href="../ux/">Research</a>
+          <a href="../about/#experience">Career</a>
+          <a href="../life/">Life</a>
+          <a href="../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="journal-content site-width" tabindex="-1">
+      <p class="kicker">Review 2 evidence only · <a href="./review-2.html">Compare with layout A</a> &middot; <a href="./">Return to Work</a></p>
       <div class="intro">
         <div>
           <span class="kicker">The portfolio issue · Fall 2026</span>
-          <h2>Anabhayan Ahruran</h2>
+          <h1>Anabhayan Ahruran</h1>
         </div>
         <p>
           NJIT Information Systems student interested in software engineering, applied AI and
@@ -305,8 +258,7 @@
             <small>Course project</small>
             <h3>CampusSpace</h3>
             <p>
-              AI-powered campus room and outlet discovery prototype combining crowdsourced reports
-              and IoT sensor data.
+              Campus room and outlet discovery prototype exploring crowdsourced reports and sensor data.
             </p>
           </article>
           <article>
@@ -339,7 +291,7 @@
         <h3>Experience</h3>
         <p>
           <strong>McNair Undergraduate Research Scholar</strong> · May 2026–present. Literature
-          review, data collection, AI prototype, paper and poster; presented to over 100 attendees.
+          review, data collection, prototyping, and a presentation at NJIT&rsquo;s summer research symposium.
         </p>
         <p>
           <strong>ALPFA NJIT Director of Information Technology</strong> · March 2026–present.
@@ -372,7 +324,7 @@
         <p>
           <a href="https://github.com/AnabhayanA">GitHub</a> ·
           <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a> ·
-          <a href="https://anabhayana.github.io/anabhayan-portfolio/">Professional portfolio</a>
+          <a href="../about/">Professional portfolio</a>
         </p>
       </section>
     </main>

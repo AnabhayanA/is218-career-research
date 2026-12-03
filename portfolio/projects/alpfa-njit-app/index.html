@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ALPFA NJIT mobile app | Anabhayan Ahruran</title>
+    <link rel="stylesheet" href="../../../site.css" />
+    <script defer src="../../../portfolio/navigation.js" data-home="../../../"></script>
+    <script defer src="../../../portfolio/editorial.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time><span>Newark, NJ</span></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        </div>
+      </div>
+      <a class="publication-name" href="../../../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../../../">Home</a>
+          <a href="../../../portfolio/" aria-current="location">Technology</a>
+          <a href="../../../ux/">Research</a>
+          <a href="../../../about/#experience">Career</a>
+          <a href="../../../life/">Life</a>
+          <a href="../../../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="editorial article site-width" tabindex="-1">
+      <header class="editorial-title">
+        <a href="../../">All work</a>
+        <h1>ALPFA NJIT mobile app</h1>
+        <p>A mobile companion for the NJIT chapter of ALPFA.</p>
+        <p class="article-meta">Mobile engineering &middot; Expo, React Native, SwiftUI</p>
+      </header>
+      <div class="editorial-prose">
+        <section>
+          <h2>The problem</h2>
+          <p>The app gives ALPFA NJIT members one place to find events, board members, and chapter links.</p>
+        </section>
+        <section>
+          <h2>My role</h2>
+          <p>I serve as Director of IT for ALPFA NJIT. The app repository contains the Expo frontend, a native iOS migration, and backend notes. The <a href="../alpfa-chapter-website/">chapter website</a> is a separate project.</p>
+        </section>
+        <section>
+          <h2>Interface</h2>
+          <p>Home puts the next event near the top. Events groups the calendar by month, with a separate detail view. The board directory and About screens give members a place to identify chapter officers and find chapter information.</p>
+        </section>
+        <section>
+          <h2>Architecture</h2>
+          <p>The original app uses Expo, React Native, and tab navigation. Events can show cached calendar entries while a refresh runs. Expo Camera checks permissions before capture, and the upload flow surfaces progress or errors. The checkout includes a legacy Express upload server and documents a production Worker maintained separately.</p>
+        </section>
+        <section>
+          <h2>Native iOS migration</h2>
+          <p>The SwiftUI milestone adds native navigation, a Google Calendar ICS feed with offline caching, a Next Event banner, local reminders, board cards, and AVFoundation camera capture. Expo remains in the repository while those flows are checked for parity on iPhone.</p>
+        </section>
+        <section>
+          <h2>Distribution</h2>
+          <p>The native project documents Xcode signing, icon preparation, and release entitlements as distribution work. The repository verifies the migration milestone. App Store submission, approval, and availability remain unverified.</p>
+        </section>
+      </div>
+      <section class="artifact-section" aria-labelledby="app-screens">
+        <h2 id="app-screens">Inside the app</h2>
+        <p class="screen-note">Screens captured from a local Expo web build at a phone-sized viewport.</p>
+        <div class="app-showcase">
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/alpfa-home.webp" data-lightbox="app"><img src="../../assets/editorial/alpfa-home.webp" alt="ALPFA NJIT home screen with the upcoming event and chapter links" width="780" height="1688" loading="lazy" /></a>
+            <figcaption>Home &middot; The next event sits above chapter links.</figcaption>
+          </figure>
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/alpfa-events.webp" data-lightbox="app"><img src="../../assets/editorial/alpfa-events.webp" alt="ALPFA NJIT upcoming events screen with December events and reminder controls" width="780" height="1688" loading="lazy" /></a>
+            <figcaption>Events &middot; Calendar entries and event reminders.</figcaption>
+          </figure>
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/alpfa-board.webp" data-lightbox="app"><img src="../../assets/editorial/alpfa-board.webp" alt="ALPFA NJIT executive board directory with officer portraits" width="780" height="1688" loading="lazy" /></a>
+            <figcaption>E-Board &middot; A directory of chapter officers.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <div class="artifact-section">
+        <p><a href="https://github.com/AnabhayanA/alpfa-njit-app">Source repository</a></p>
+        <figure class="project-photo">
+          <img src="../../assets/imported/events-optimized/off-campus/hackathon-host-02.jpg" alt="ALPFA chapter members at a hackathon" width="1600" height="900" loading="lazy" />
+          <figcaption>ALPFA hackathon, from my chapter photographs</figcaption>
+        </figure>
+      </div>
+      <nav class="article-neighbors" aria-label="More articles">
+        <a href="../iron-flight/"><span>Next</span>Iron Flight</a>
+      </nav>
+    </main>
+    <footer class="site-footer site-width">
+      <a class="site-mark" href="../../../">Anabhayan Ahruran</a>
+      <div class="footer-links">
+        <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        <a href="https://github.com/AnabhayanA">GitHub</a>
+        <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a>
+        <a href="mailto:aahruran@gmail.com">Email</a>
+      </div>
+    </footer>
+  </body>
+</html>

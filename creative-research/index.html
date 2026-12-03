@@ -4,79 +4,37 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Iron Flight | Creative Research</title>
-    <style>
-      body {
-        font:
-          17px/1.65 system-ui,
-          sans-serif;
-        max-width: 760px;
-        margin: auto;
-        padding: 32px;
-        color: #182435;
-        background: #fafafa;
-      }
-      h1 {
-        font-size: 2.6rem;
-        line-height: 1.1;
-      }
-      h2 {
-        border-top: 1px solid #ccd3dc;
-        padding-top: 20px;
-      }
-      a {
-        color: #174f91;
-      }
-      a:focus-visible {
-        outline: 3px solid #a65b00;
-      }
-      small {
-        color: #455469;
-      }
-    </style>
-    <link rel="stylesheet" href="../journal.css" />
-    <style>
-      body {
-        max-width: 1160px;
-        padding: 0 28px;
-        background: white;
-        color: #121212;
-        font:
-          17px/1.65 Georgia,
-          serif;
-      }
-      main {
-        max-width: none;
-      }
-      main > h2,
-      main > p {
-        max-width: 780px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-      main > h2 {
-        border-color: #d5d5d5;
-      }
-      a {
-        color: #121212;
-      }
-    </style>
+    <link rel="stylesheet" href="../site.css" />
+    <script defer src="../portfolio/navigation.js" data-home="../"></script>
+    <script defer src="../portfolio/editorial.js"></script>
   </head>
   <body>
-    <main>
-      <header class="journal-header">
-        <div class="journal-meta">
-          <span>Newark, NJ · Independent student edition</span><span>Fall 2026</span>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time><span>Newark, NJ</span></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../about/#experience">R&eacute;sum&eacute;</a>
         </div>
-        <div class="journal-name"><a href="../">The Engineering Journal.</a></div>
-        <p class="journal-tag">Technology · Careers · Community</p>
-        <nav aria-label="Main navigation">
-          <a href="../">Home</a><a href="../portfolio/#projects">Projects</a
-          ><a href="../portfolio/#resume">Résumé</a><a href="../#research">Career research</a
-          ><a href="../creative-research/" aria-current="page">Creative research</a
-          ><a href="../portfolio/#profiles">Profiles</a>
+      </div>
+      <a class="publication-name" href="../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="../portfolio/">Technology</a>
+          <a href="../ux/" aria-current="location">Research</a>
+          <a href="../about/#experience">Career</a>
+          <a href="../life/">Life</a>
+          <a href="../about/">About</a>
         </nav>
-      </header>
-      <div style="max-width: 780px; margin: 36px auto">
+      </div>
+    </div>
+    <main id="main" class="reading-page" tabindex="-1">
+      <div class="reading-title">
         <small>Creative research · November 29, 2026</small>
         <h1>Iron Flight: creative research</h1>
       </div>
@@ -150,7 +108,7 @@
 <h2>AI review, scope and classmate feedback</h2>
 <p>AI reviewed the existing research and suggested the five bounded stories above. Keep the ground-first game and defer city expansion, multiplayer and additional suits; owner confirmation of the bounded scope is pending. The November 30 revision clarifies the account journey, architecture and expected checks. This revision is AI-assisted, not a response to classmate feedback.</p>
 <p><a href="https://github.com/AnabhayanA/iron-flight-game/issues/1">Classmate feedback issue</a> — actual classmate response, owner decision and feedback-driven revision pending. Ask a classmate to review the stories, identify one confusing requirement, then record the response and linked revision.</p>
-<p><a href="../#research">Separate career research site</a> · <a href="https://github.com/AnabhayanA/iron-flight-game/blob/main/docs/SPEC.md">Full repository SPEC</a></p>
+<p><a href="../career-research/#research">Separate career research site</a> · <a href="https://github.com/AnabhayanA/iron-flight-game/blob/main/docs/SPEC.md">Full repository SPEC</a></p>
 <h2>Project links</h2>
       <p>
         <a href="https://github.com/AnabhayanA/iron-flight-game/blob/main/docs/SPEC.md"

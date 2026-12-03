@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Interactive chatbox | Anabhayan Ahruran</title>
+    <link rel="stylesheet" href="../../../site.css" />
+    <script defer src="../../../portfolio/navigation.js" data-home="../../../"></script>
+    <script defer src="../../../portfolio/editorial.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time><span>Newark, NJ</span></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        </div>
+      </div>
+      <a class="publication-name" href="../../../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../../../">Home</a>
+          <a href="../../../portfolio/" aria-current="location">Technology</a>
+          <a href="../../../ux/">Research</a>
+          <a href="../../../about/#experience">Career</a>
+          <a href="../../../life/">Life</a>
+          <a href="../../../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="editorial article site-width" tabindex="-1">
+      <header class="editorial-title">
+        <a href="../../">All work</a>
+        <h1>Interactive chatbox</h1>
+        <p>An IT114 project exploring real-time client-server communication.</p>
+        <p class="article-meta">IT114 &middot; Java and socket programming</p>
+      </header>
+      <div class="editorial-prose">
+        <section>
+          <h2>Problem</h2>
+          <p>A chat system needs to accept events from clients and deliver messages without relying on a page refresh.</p>
+        </section>
+        <section>
+          <h2>Implementation</h2>
+          <p>I worked with Java and socket programming to connect clients to a server and route messages. The project demonstrates event-driven behavior and bidirectional communication.</p>
+        </section>
+        <section>
+          <h2>What to inspect</h2>
+          <p>The source and the original demonstration show the application’s messaging model.</p>
+        </section>
+        <section>
+          <h2>Technical decision</h2>
+          <p>A socket keeps the client connected to the server between messages. This lets the server deliver new messages as events instead of waiting for the recipient to request an update.</p>
+        </section>
+      </div>
+      <div class="artifact-section">
+        <p><a href="https://github.com/AnabhayanA/aa3452-IT114-005">Source repository</a></p><p><a href="https://www.youtube.com/watch?v=ga-IJvfMCYM">Project demonstration</a></p>
+      </div>
+      <nav class="article-neighbors" aria-label="More articles">
+        <a href="../alpfa-chapter-website/"><span>Previous</span>ALPFA NJIT chapter website</a>
+      </nav>
+    </main>
+    <footer class="site-footer site-width">
+      <a class="site-mark" href="../../../">Anabhayan Ahruran</a>
+      <div class="footer-links">
+        <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        <a href="https://github.com/AnabhayanA">GitHub</a>
+        <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a>
+        <a href="mailto:aahruran@gmail.com">Email</a>
+      </div>
+    </footer>
+  </body>
+</html>

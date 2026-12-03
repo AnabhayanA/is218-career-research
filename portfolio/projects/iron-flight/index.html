@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iron Flight | Anabhayan Ahruran</title>
+    <link rel="stylesheet" href="../../../site.css" />
+    <script defer src="../../../portfolio/navigation.js" data-home="../../../"></script>
+    <script type="importmap">
+      {"imports":{"three":"../../assets/iron-flight/three/build/three.module.js"}}
+    </script>
+    <script type="module" src="../../assets/iron-flight/viewer-entry.js"></script>
+    <script defer src="../../../portfolio/editorial.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time><span>Newark, NJ</span></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        </div>
+      </div>
+      <a class="publication-name" href="../../../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../../../">Home</a>
+          <a href="../../../portfolio/" aria-current="location">Technology</a>
+          <a href="../../../ux/">Research</a>
+          <a href="../../../about/#experience">Career</a>
+          <a href="../../../life/">Life</a>
+          <a href="../../../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="editorial article site-width" tabindex="-1">
+      <header class="editorial-title">
+        <a href="../../">All work</a>
+        <h1>Iron Flight</h1>
+        <p>From a 2D arcade prototype to an experiment in the feel of armored flight.</p>
+        <a href="#armor">Explore the Blender model</a>
+        <p class="article-meta">Creative engineering &middot; Three.js and Blender</p>
+      </header>
+      <div class="editorial-prose">
+        <section>
+          <h2>The problem</h2>
+          <p>The project started with two concepts for short browser play sessions. I chose Drone Assault as the first slice because the existing prototype gave me a way to test movement and combat before attempting a larger 3D city.</p>
+        </section>
+        <section>
+          <h2>My role</h2>
+          <p>I developed this individual IS218 project with AI assistance and worked on the prototype, flight controls, and Blender-to-browser asset pipeline.</p>
+        </section>
+        <section>
+          <h2>Technical decisions</h2>
+          <p>The original menu retains the 2D modes. Three.js loads Blender-exported GLB models for the 3D exploration mode. The armor uses articulated rigid parts. A procedural gait drives the joints for models without authored locomotion clips.</p>
+        </section>
+        <section>
+          <h2>Development milestones</h2>
+          <p>Drone Assault and Flight Academy remain playable as 2D modes. The 3D City Exploration slice adds walking, running, jumping, camera orbit, takeoff, and landing. The city loads Blender exports, including interim torso and limb builds and experiment-ready suit revisions.</p>
+        </section>
+        <section>
+          <h2>Animation experiments</h2>
+          <p>The Mark III V004 export includes authored locomotion clips. Other suits use a procedural gait on their rigid joints. I also used separate hover and repulsor poses to check how the silhouette reads before runtime movement is added.</p>
+        </section>
+        <section>
+          <h2>Still ahead</h2>
+          <p>The Creative SPEC treats accessibility checks, account flows, and persistent mission history as planned course work. They are outside the feature set verified for this portfolio. The <a href="../../../creative-research/#spec">Creative SPEC</a> records the acceptance criteria for those experiments.</p>
+        </section>
+        <section>
+          <h2>What I took from it</h2>
+          <p>The model export and the motion system solve different problems. The export gives rigid parts materials and pivots. The runtime has to put those parts in poses that feel responsive from the player’s camera.</p>
+        </section>
+      </div>
+      <section class="artifact-section" aria-labelledby="iron-artifacts">
+        <h2 id="iron-artifacts">From Blender to the browser</h2>
+        <div class="artifact-gallery armor-gallery">
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/armor-three-quarter.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-three-quarter.webp" alt="Three-quarter render of the wire-reference armor revision" loading="lazy" /></a>
+            <figcaption>Three-quarter render from the wire-reference V005 Blender checkpoint.</figcaption>
+          </figure>
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/armor-upper-detail.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-upper-detail.webp" alt="Close-up of the helmet, layered chest, and shoulder panels" loading="lazy" /></a>
+            <figcaption>Upper-body detail showing clearances around the neck and shoulder plates.</figcaption>
+          </figure>
+          <figure class="artifact-image">
+            <a href="../../assets/editorial/armor-repulsor-test.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-repulsor-test.webp" alt="Armor pose with one arm extended for the repulsor test" loading="lazy" /></a>
+            <figcaption>Repulsor pose from the runtime render set.</figcaption>
+          </figure>
+        </div>
+        <p><a href="https://github.com/AnabhayanA/iron-flight-game">Source repository</a></p>
+        <p><a href="../../../creative-research/">Creative research and SPEC</a></p>
+        <figure class="model-exhibit" id="armor">
+          <div class="model-stage" id="armor-stage">
+            <img src="../../assets/iron-flight-armor-hover.png" alt="Render of the articulated Iron Flight armor in a hover pose" width="512" height="512" />
+          </div>
+          <figcaption>Armor from the Iron Flight Blender project</figcaption>
+          <p><button type="button" id="load-armor" hidden>Load interactive 3D model</button> <a href="../../assets/iron-flight/reference-armor.glb" download>Download GLB (5.5 MiB)</a></p>
+          <p id="armor-status" role="status"></p>
+          <div id="armor-controls" class="model-controls" hidden>
+            <button type="button" data-action="left">Rotate left</button>
+            <button type="button" data-action="right">Rotate right</button>
+            <button type="button" data-action="in">Zoom in</button>
+            <button type="button" data-action="out">Zoom out</button>
+            <button type="button" data-action="reset">Reset view</button>
+          </div>
+        </figure>
+      </section>
+      <nav class="article-neighbors" aria-label="More articles">
+        <a href="../alpfa-njit-app/"><span>Previous</span>ALPFA NJIT mobile app</a>
+        <a href="../mcnair-ai/"><span>Next</span>McNair AI research</a>
+      </nav>
+    </main>
+    <footer class="site-footer site-width">
+      <a class="site-mark" href="../../../">Anabhayan Ahruran</a>
+      <div class="footer-links">
+        <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        <a href="https://github.com/AnabhayanA">GitHub</a>
+        <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a>
+        <a href="mailto:aahruran@gmail.com">Email</a>
+      </div>
+    </footer>
+  </body>
+</html>
