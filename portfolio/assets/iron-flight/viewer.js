@@ -1,6 +1,6 @@
 
 import {
-  ACESFilmicToneMapping, Box3, DirectionalLight, Group, PerspectiveCamera,
+  ACESFilmicToneMapping, AnimationMixer, Box3, DirectionalLight, Group, LoopOnce, PerspectiveCamera,
   PMREMGenerator, Scene, Vector3, WebGLRenderer,
 } from "three";
 import { RoomEnvironment } from "./three/examples/jsm/environments/RoomEnvironment.js";
@@ -12,7 +12,7 @@ export async function showArmor() {
   const renderer = new WebGLRenderer({ antialias: true });
   let asset;
   try {
-    asset = await new GLTFLoader().loadAsync(new URL("./reference-armor.glb", import.meta.url).href);
+    asset = await new GLTFLoader().loadAsync(new URL("./iron-man-mark3-v004.glb", import.meta.url).href);
   } catch (error) {
     renderer.dispose();
     throw error;
@@ -49,9 +49,41 @@ export async function showArmor() {
   renderer.toneMappingExposure = 0.7;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   renderer.domElement.setAttribute("role", "img");
-  renderer.domElement.setAttribute("aria-label", "Interactive view of the original Iron Flight Blender armor");
+  renderer.domElement.setAttribute("aria-label", "Interactive view of the Mark III V004 armor");
 
-  function render() {
+  const mixer = new AnimationMixer(asset.scene);
+  const clipPicker = document.querySelector("#armor-clip");
+  const status = document.querySelector("#armor-status");
+  for (const [index, clip] of asset.animations.entries()) {
+    clipPicker.add(new Option(clip.name, index));
+  }
+  let animationFrame = 0;
+  let previousTime = 0;
+
+  function stopClip() {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    mixer.stopAllAction();
+  }
+
+  function animate(time) {
+    animationFrame = requestAnimationFrame(animate);
+    mixer.update(Math.min((time - previousTime) / 1000, 0.05));
+    previousTime = time;
+    draw();
+  }
+
+  mixer.addEventListener("finished", ({ action }) => {
+    cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    status.textContent = action.getClip().name + " finished.";
+  });
+
+  function draw() {
+    renderer.render(scene, camera);
+  }
+
+  function resize() {
     const { clientWidth, clientHeight } = stage;
     if (!clientWidth || !clientHeight) return;
     camera.aspect = clientWidth / clientHeight;
@@ -62,7 +94,7 @@ export async function showArmor() {
     camera.lookAt(0, 0, 0);
     camera.updateProjectionMatrix();
     renderer.setSize(clientWidth, clientHeight, false);
-    renderer.render(scene, camera);
+    draw();
   }
 
   controls.addEventListener("click", (event) => {
@@ -72,16 +104,33 @@ export async function showArmor() {
       case "in": distance = Math.max(0.65, distance - 0.12); break;
       case "out": distance = Math.min(1.8, distance + 0.12); break;
       case "reset":
+        stopClip();
+        status.textContent = "View reset.";
         distance = 1;
         armor.rotation.y = initialAngle;
         break;
+      case "play": {
+        stopClip();
+        const clip = asset.animations[Number(clipPicker.value)];
+        const action = mixer.clipAction(clip).reset().setLoop(LoopOnce, 1);
+        action.clampWhenFinished = true;
+        action.play();
+        previousTime = performance.now();
+        animationFrame = requestAnimationFrame(animate);
+        status.textContent = "Playing " + clip.name + ".";
+        return;
+      }
+      case "stop":
+        stopClip();
+        status.textContent = "Animation stopped.";
+        break;
       default: return;
     }
-    render();
+    resize();
   });
 
   stage.replaceChildren(renderer.domElement);
   controls.hidden = false;
-  new ResizeObserver(render).observe(stage);
-  render();
+  new ResizeObserver(resize).observe(stage);
+  resize();
 }

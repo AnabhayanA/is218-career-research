@@ -155,6 +155,11 @@ button:disabled { cursor: default; }
   letter-spacing: -.055em;
 }
 
+.front-byline { margin: 0 .75rem .8rem; text-align: center; font: .9rem/1.45 var(--sans); }
+.front-byline a { display: inline-block; }
+.research-byline { margin: 0 0 .4rem; font: 1.14rem/1.45 var(--serif); }
+.research-byline + p { margin: 0 0 1.15rem; }
+
 .article .editorial-title h1 { text-wrap: balance; }
 
 .editorial-title > a {
@@ -236,6 +241,11 @@ a[data-lightbox]:is(:hover, :focus-visible) img { opacity: .88; }
 }
 .credential h3 { color: var(--ink); font: 700 1.1rem/1.25 var(--serif); }
 .credential p { margin: 0; }
+.study-range { margin: 1.15rem 0; }
+.study-range figcaption { font: 650 .89rem/1.4 var(--sans); }
+.study-range-track { position: relative; height: .6rem; margin: .65rem 0 .25rem; background: var(--rule); }
+.study-range-track span { position: absolute; inset: 0 12.5% 0 50%; background: var(--ink); }
+.study-scale { display: flex; justify-content: space-between; font: .8rem/1.4 var(--sans); }
 .source-download { font: .86rem/1.45 var(--sans); }
 .project-photo, .model-exhibit { max-width: 49rem; }
 .article .artifact-section { max-width: 66rem; margin-inline: auto; }
@@ -299,7 +309,8 @@ a[data-lightbox]:is(:hover, :focus-visible) img { opacity: .88; }
 .calculator-evidence .folio-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 
 .model-stage { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: #191b21; }
-.model-stage img { width: min(60%, 21rem); }
+.model-stage img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.model-controls select { max-width: 100%; font: inherit; }
 .model-stage canvas { display: block; width: 100%; height: 100%; }
 
 @media (max-width: 680px) {

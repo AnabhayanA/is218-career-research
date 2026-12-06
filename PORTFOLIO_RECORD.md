@@ -1,5 +1,7 @@
 # IS218 — Portfolio Plan / living project record
 
+[Review 3 and Review 4 handoff](#december-5-2026--integrated-build-and-handoff)
+
 **Website:** https://anabhayana.github.io/is218-career-research/  
 **Repository:** https://github.com/AnabhayanA/is218-career-research  
 **Last updated:** 2026-11-19  
@@ -129,3 +131,24 @@ Course instructions: https://kaw393939.github.io/is218-studio/projects/portfolio
 [Portfolio draft](https://anabhayana.github.io/is218-career-research/portfolio/) uses one semantic HTML content tree with two CSS layouts: A, newspaper front page grid; B, linear editorial digest. Both have the same project, résumé and profile content. A emphasizes scanability; B emphasizes reading order. Latest owner-supplied résumé is the source for professional facts; personal contact details omitted. Creative case study is in progress; group case study is pending confirmed scenario and repository. [Creative research](https://anabhayana.github.io/is218-career-research/creative-research/) is now linked. Earlier plan statuses above are historical.
 
 Changed: created portfolio and navigation links. Checked: source files committed; live deployment, browser interaction, mobile and keyboard checks not yet verified. Next: real classmate finds projects, résumé and profiles in both layouts, records an observed issue, then retries after a linked fix. Private career reflection belongs in Canvas. AI assisted implementation; owner must review content and explain layout tradeoffs.
+
+## December 5, 2026 — Integrated build and handoff
+
+The existing technology index now hosts the two browsable portfolio-review sections. Review 4 is due December 6 at 11:59 p.m. Eastern.
+
+| Review | Local | Expected GitHub Pages URL after publication |
+| --- | --- | --- |
+| Review 3 | [Integrated Build](http://localhost:3000/portfolio/#integrated-build) | [Integrated Build](https://anabhayana.github.io/is218-career-research/portfolio/#integrated-build) |
+| Review 4 | [Improve and Hand Off](http://localhost:3000/portfolio/#improve-and-hand-off) | [Improve and Hand Off](https://anabhayana.github.io/is218-career-research/portfolio/#improve-and-hand-off) |
+
+**Layout and audience.** The editorial layout groups projects and research for technical recruiters, hiring managers, and engineering teams interested in applied AI, software development, and UX. Short front-page summaries lead into cases with ownership and source evidence. [Review 2 layout A](portfolio/review-2.html) and [layout B](portfolio/alternative.html) remain available.
+
+**Creative and group work.** [Iron Flight](portfolio/projects/iron-flight/) describes the individual prototype, flight controls, and Blender-to-browser workflow, with AI assistance credited. The local model exhibit uses Mark III V004. The [Customer Studio evidence section](portfolio/#customer-studio) records the brief, team and contribution evidence still needed. The [web résumé](about/#experience), [GitHub](https://github.com/AnabhayanA), [LinkedIn](https://www.linkedin.com/in/anabhayan-ahruran2027/) and [Calculator evidence](career-research/#calculator) remain linked.
+
+**Issue #1.** dlg309 had to follow Projects to identify the career research author. The latest masthead partly addressed that feedback. The research title now has a named byline, role description and a direct link to portfolio projects. [GitHub Issue #1](https://github.com/AnabhayanA/is218-career-research/issues/1)
+
+**Retry task.** Starting from the career research homepage, identify the author, understand their role and locate their portfolio without navigating through unrelated pages. The reviewer retry is pending.
+
+**Verification.** Chromium passed a 24-page layout, image, and console sweep at 320, 390, 768, and 1440 px. Keyboard navigation verified the Issue #1 fix at 390 and 1440 px. The local check covered 125 URL and fragment targets, both portfolio review sections, the résumé, downloads, galleries, and Mark III rotation, zoom, reset, and sample animations. The calculator suite passed 116 tests. The audit records the external exceptions and pending physical phone test.
+
+**Handoff.** Serve the repository root with `python -m http.server 3000 --bind ::1`, then open the two local links above. Add the Customer Studio evidence, test on a physical phone, and record the reviewer retry. Review changes before authorizing publication. Confirm both published anchors before submission. [Content audit](CONTENT_AUDIT.md)

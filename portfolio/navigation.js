@@ -6,6 +6,29 @@ const toggle = header.querySelector(".menu-toggle");
 const navigation = header.querySelector(".site-nav");
 const mobile = window.matchMedia("(max-width: 680px)");
 
+const mastheadTime = document.querySelector(".publication-utility time");
+
+if (mastheadTime) {
+  const newarkClock = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZoneName: "short",
+  });
+
+  function updateMastheadTime() {
+    const now = new Date();
+    mastheadTime.dateTime = now.toISOString();
+    mastheadTime.textContent = newarkClock.format(now);
+    window.setTimeout(updateMastheadTime, 60_000 - now.getTime() % 60_000);
+  }
+
+  updateMastheadTime();
+}
+
 function setMenu(open) {
   toggle.setAttribute("aria-expanded", String(open));
   toggle.textContent = open ? "Close menu" : "Menu";
@@ -64,6 +87,8 @@ if (trigger && typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElem
     ["Certifications", "about/#certifications", "credentials azure citi"],
     ["Career research", "career-research/", "is218 employers"],
     ["Creative research and SPEC", "creative-research/#spec", "is218"],
+    ["Review 3: Integrated Build", "portfolio/#integrated-build", "is218 portfolio record"],
+    ["Review 4: Improve and Hand Off", "portfolio/#improve-and-hand-off", "is218 feedback issue retry"],
     ["All projects", "portfolio/#projects", "project index"],
     ["R\u00e9sum\u00e9", "about/#experience", "resume cv"],
     ["Professional profiles", "portfolio/#profiles", "github linkedin"],

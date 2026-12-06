@@ -64,7 +64,7 @@
         </section>
         <section>
           <h2>Animation experiments</h2>
-          <p>The Mark III V004 export includes authored locomotion clips. Other suits use a procedural gait on their rigid joints. I also used separate hover and repulsor poses to check how the silhouette reads before runtime movement is added.</p>
+          <p>The Midtown runtime loads the rigged Mark III V004 GLB and blends its authored clips in Three.js. This exhibit plays those clips individually so you can inspect the model and its motion. The renders below come from the matching Blender source.</p>
         </section>
         <section>
           <h2>Still ahead</h2>
@@ -79,26 +79,26 @@
         <h2 id="iron-artifacts">From Blender to the browser</h2>
         <div class="artifact-gallery armor-gallery">
           <figure class="artifact-image">
-            <a href="../../assets/editorial/armor-three-quarter.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-three-quarter.webp" alt="Three-quarter render of the wire-reference armor revision" loading="lazy" /></a>
-            <figcaption>Three-quarter render from the wire-reference V005 Blender checkpoint.</figcaption>
+            <a href="../../assets/iron-flight/mark3-portrait.webp" data-lightbox="armor"><img src="../../assets/iron-flight/mark3-portrait.webp" alt="Front portrait of Mark III V004" loading="lazy" /></a>
+            <figcaption>Mark III V004 portrait</figcaption>
           </figure>
           <figure class="artifact-image">
-            <a href="../../assets/editorial/armor-upper-detail.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-upper-detail.webp" alt="Close-up of the helmet, layered chest, and shoulder panels" loading="lazy" /></a>
-            <figcaption>Upper-body detail showing clearances around the neck and shoulder plates.</figcaption>
+            <a href="../../assets/iron-flight/mark3-flight.webp" data-lightbox="armor"><img src="../../assets/iron-flight/mark3-flight.webp" alt="Mark III V004 in a forward flight pose" loading="lazy" /></a>
+            <figcaption>Forward flight pose</figcaption>
           </figure>
           <figure class="artifact-image">
-            <a href="../../assets/editorial/armor-repulsor-test.webp" data-lightbox="armor"><img src="../../assets/editorial/armor-repulsor-test.webp" alt="Armor pose with one arm extended for the repulsor test" loading="lazy" /></a>
-            <figcaption>Repulsor pose from the runtime render set.</figcaption>
+            <a href="../../assets/iron-flight/mark3-repulsor.webp" data-lightbox="armor"><img src="../../assets/iron-flight/mark3-repulsor.webp" alt="Mark III V004 extending its right palm" loading="lazy" /></a>
+            <figcaption>Right repulsor pose</figcaption>
           </figure>
         </div>
         <p><a href="https://github.com/AnabhayanA/iron-flight-game">Source repository</a></p>
         <p><a href="../../../creative-research/">Creative research and SPEC</a></p>
         <figure class="model-exhibit" id="armor">
           <div class="model-stage" id="armor-stage">
-            <img src="../../assets/iron-flight-armor-hover.png" alt="Render of the articulated Iron Flight armor in a hover pose" width="512" height="512" />
+            <img src="../../assets/iron-flight/mark3-portrait.webp" alt="Blender portrait of the Mark III V004 armor" loading="lazy" />
           </div>
-          <figcaption>Armor from the Iron Flight Blender project</figcaption>
-          <p><button type="button" id="load-armor" hidden>Load interactive 3D model</button> <a href="../../assets/iron-flight/reference-armor.glb" download>Download GLB (5.5 MiB)</a></p>
+          <figcaption>Mark III V004 from the Midtown runtime</figcaption>
+          <p><button type="button" id="load-armor" hidden>Load interactive 3D model</button> <a href="../../assets/iron-flight/iron-man-mark3-v004.glb" download>Download Mark III V004 GLB (7.2 MiB)</a></p>
           <p id="armor-status" role="status"></p>
           <div id="armor-controls" class="model-controls" hidden>
             <button type="button" data-action="left">Rotate left</button>
@@ -106,6 +106,10 @@
             <button type="button" data-action="in">Zoom in</button>
             <button type="button" data-action="out">Zoom out</button>
             <button type="button" data-action="reset">Reset view</button>
+            <label for="armor-clip">Animation</label>
+            <select id="armor-clip"></select>
+            <button type="button" data-action="play">Play clip</button>
+            <button type="button" data-action="stop">Stop clip</button>
           </div>
         </figure>
       </section>
