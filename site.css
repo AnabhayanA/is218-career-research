@@ -155,8 +155,6 @@ button:disabled { cursor: default; }
   letter-spacing: -.055em;
 }
 
-.front-byline { margin: 0 .75rem .8rem; text-align: center; font: .9rem/1.45 var(--sans); }
-.front-byline a { display: inline-block; }
 .research-byline { margin: 0 0 .4rem; font: 1.14rem/1.45 var(--serif); }
 .research-byline + p { margin: 0 0 1.15rem; }
 
