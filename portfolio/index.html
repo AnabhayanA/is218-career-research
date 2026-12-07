@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Work | Anabhayan Ahruran</title>
+    <title>Projects | Anabhayan Ahruran</title>
     <link rel="stylesheet" href="../site.css" />
     <script defer src="../portfolio/navigation.js" data-home="../"></script>
     <script defer src="../portfolio/editorial.js"></script>
@@ -35,10 +35,32 @@
     </div>
     <main id="main" class="editorial site-width" tabindex="-1">
       <header class="editorial-title" id="projects">
-        <h1>Work</h1>
-        <p>Software, applied AI research, and UX studies from NJIT and my campus community.</p>
+        <h1>Selected Work</h1>
+        <p>Software, applied AI, creative development, and user experience projects. Start with my IS218 work or explore the full collection below.</p>
       </header>
       <section aria-label="Project index">
+        <div class="portfolio-featured" aria-label="Featured projects">
+          <h2>Featured for IS218</h2>
+          <p>Two projects I built and reviewed this semester, with code, decisions, testing, and what I learned.</p>
+          <div class="portfolio-featured-grid">
+            <article>
+              <p class="portfolio-eyebrow">Creative project</p>
+              <h3><a href="./projects/iron-flight/">Iron Flight</a></h3>
+              <p>A browser-based 3D flight game using Blender, Three.js, and Flask.</p>
+              <a href="./projects/iron-flight/">Read the case study</a>
+            </article>
+            <article>
+              <p class="portfolio-eyebrow">Group Customer Studio</p>
+              <h3><a href="./projects/harbor-helpers/">Harbor Helpers</a></h3>
+              <p>Volunteer intake, shift capacity, and coordinator handoff. My focus: accessible volunteer intake.</p>
+              <a href="./projects/harbor-helpers/">Read the case study</a>
+            </article>
+          </div>
+        </div>
+        <div class="portfolio-collection-heading">
+          <h2>All projects</h2>
+          <p>Browse by category or open a project to see the work.</p>
+        </div>
         <div class="project-filter" data-project-filter hidden>
           <label for="project-category">Filter by category</label>
           <select id="project-category">
@@ -67,46 +89,22 @@
         </ul>
         <p><a href="../ux/">Read all five UX case studies</a></p>
       </section>
-      <section class="artifact-section" aria-labelledby="coursework">
-        <h2 id="coursework">IS218 portfolio record</h2>
-        <p><a href="./review-2.html">Review 2 layout A</a> &middot; <a href="./alternative.html">Review 2 layout B</a> &middot; <a href="../career-research/#review">Review notes</a></p>
+      <section class="artifact-section portfolio-review-brief" aria-labelledby="coursework">
+        <h2 id="coursework">IS218 review evidence</h2>
+        <p>Project decisions, technical checks, feedback, and handoff notes are archived separately so this page stays focused on the work.</p>
         <nav class="report-links" aria-label="Portfolio review sections">
-          <a href="#integrated-build">Review 3: Integrated Build</a>
-          <a href="#improve-and-hand-off">Review 4: Improve and Hand Off</a>
+          <a href="./reviews.html#integrated-build">Review 3: Integrated Build</a>
+          <a href="./reviews.html#improve-and-hand-off">Review 4: Improve and Hand Off</a>
+          <a href="./reviews.html#review-2">Review 2 layout comparison</a>
         </nav>
       </section>
-
-      <section id="integrated-build" class="artifact-section editorial-prose" aria-labelledby="integrated-title">
-        <h2 id="integrated-title">Review 3: Integrated Build</h2>
-        <p>The selected editorial layout builds on <a href="./review-2.html">Review 2 layout A</a> and keeps <a href="./alternative.html">layout B</a> available for comparison. Technical recruiters, hiring managers, and engineering teams can scan the front page by subject and open individual cases for implementation details, my role, and evidence. Plain-language summaries lead into technical details so readers can choose how far to go.</p>
-        <ul class="link-list">
-          <li><a href="../">Portfolio home</a>, <a href="https://github.com/AnabhayanA/is218-career-research">portfolio source</a>, and <a href="../about/#experience">web r&eacute;sum&eacute;</a></li>
-          <li><a href="./projects/iron-flight/">Iron Flight creative case study</a>. I worked on the prototype, flight controls, and Blender-to-browser asset pipeline, with AI assistance. The exhibit now uses the same Mark III V004 GLB as the local Midtown game.</li>
-          <li><a href="./projects/harbor-helpers/">Harbor Helpers — Volunteer Coordination</a>. I redesigned volunteer intake and cross-reviewed the coordinator dashboard.</li>
-          <li><a href="../career-research/#calculator">Calculator source, tests, and CI evidence</a> and <a href="../creative-research/#spec">Creative SPEC</a></li>
-        </ul>
-        <p>The career research intro now gives my name, role, and a direct portfolio link. See <a href="#improve-and-hand-off">Review 4</a> for the reviewer task, verification, and remaining steps.</p>
-        <h3 id="customer-studio">IS218 Group Customer Studio</h3>
-        <p>The <a href="./projects/harbor-helpers/">Harbor Helpers case study</a> documents my Member A contribution, the team’s integrated build, and the human review still pending.</p>
+      <section id="integrated-build" class="portfolio-anchor-forward" aria-label="Review 3 evidence link">
+        <h2>Review 3: Integrated Build</h2>
+        <p>The full technical record is on the <a href="./reviews.html#integrated-build">Review 3 evidence page</a>.</p>
       </section>
-
-      <section id="improve-and-hand-off" class="artifact-section editorial-prose" aria-labelledby="handoff-title">
-        <h2 id="handoff-title">Review 4: Improve and Hand Off</h2>
-        <p>Due <time datetime="2026-12-06T23:59:00-05:00">December 6 at 11:59 p.m. Eastern</time>.</p>
-        <p><a href="../">Portfolio home</a> &middot; <a href="https://github.com/AnabhayanA/is218-career-research">Repository</a> &middot; <a href="./projects/iron-flight/">Creative case study</a> &middot; <a href="#customer-studio">Group case study evidence</a></p>
-        <h3>Classmate feedback</h3>
-        <p>In <a href="https://github.com/AnabhayanA/is218-career-research/issues/1">GitHub Issue #1</a>, dlg309 reported that the career research introduction referred to “an NJIT student.” They followed Projects to identify the author. The masthead in the current checkout already contained my name. The fix in <code>career-research/index.html</code> adds my full name, NJIT Information Systems and McNair roles, and a portfolio link directly below the title. <code>site.css</code> styles the byline, and this page records the change.</p>
-        <h3>Verification</h3>
-        <p id="review-verification">In Chromium, the byline and portfolio link were visible near the research title at 390 and 1440 pixels. At both widths, Tab reached the link, focus was visible, and Enter opened the portfolio. The 390-pixel touch emulation also opened it by tap. The site sweep covered 24 pages at 320, 390, 768, and 1440 pixels and found no horizontal overflow, broken images, or browser errors. Both review anchors resolved. Physical phone testing is pending.</p>
-        <h3>Reviewer retry</h3>
-        <p>Starting from the career research homepage, identify the author, understand their role and locate their portfolio without navigating through unrelated pages. <strong>Status: pending dlg309’s response.</strong></p>
-        <h3>Handoff</h3>
-        <ol class="link-list">
-          <li>Serve the repository root with <code>python -m http.server 3000 --bind ::1</code>. Open this page at <code>/portfolio/</code> and review both sections.</li>
-          <li>Add the Customer Studio materials, verify on a physical phone, then record dlg309’s retry when it happens.</li>
-          <li>After owner approval and publication, verify these two anchors on GitHub Pages and use them for submission.</li>
-        </ol>
-        <p><a href="../PORTFOLIO_RECORD.md">Portfolio planning record</a> &middot; <a href="../CONTENT_AUDIT.md">Source audit and verification log</a></p>
+      <section id="improve-and-hand-off" class="portfolio-anchor-forward" aria-label="Review 4 evidence link">
+        <h2>Review 4: Improve and Hand Off</h2>
+        <p>Feedback, verification, and follow-up are on the <a href="./reviews.html#improve-and-hand-off">Review 4 evidence page</a>.</p>
       </section>
     </main>
     <footer class="site-footer site-width" id="profiles">
