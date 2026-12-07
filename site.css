@@ -520,3 +520,32 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .image-link img { transition: none; }
 }
+
+
+/* Portfolio index: focus the landing page on projects, keep review detail in its record. */
+.portfolio-featured { margin: 0 0 2.1rem; }
+.portfolio-featured h2, .portfolio-collection-heading h2 {
+  font: 700 clamp(1.5rem, 2.5vw, 2rem)/1.14 var(--serif);
+  letter-spacing: -.025em; margin: 0 0 .4rem;
+}
+.portfolio-featured > p, .portfolio-collection-heading > p { margin: 0 0 1rem; color: var(--muted); }
+.portfolio-featured-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem; }
+.portfolio-featured-grid article {
+  border: 1px solid var(--rule);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  min-width: 0;
+}
+.portfolio-featured-grid h3 { font: 700 clamp(1.5rem,2.5vw,2rem)/1.1 var(--serif); margin: .3rem 0 .7rem; }
+.portfolio-featured-grid h3 a { color: inherit; text-decoration: none; }
+.portfolio-featured-grid h3 a:hover { text-decoration: underline; }
+.portfolio-featured-grid article > p:not(.portfolio-eyebrow) { margin: 0 0 1rem; }
+.portfolio-eyebrow { color: var(--muted); font: 700 .77rem/1.3 var(--sans); text-transform: uppercase; letter-spacing: .07em; margin: 0; }
+.portfolio-featured-grid article > a { font: 650 .9rem/1.4 var(--sans); }
+.portfolio-collection-heading { border-top: 1px solid var(--rule); padding-top: 1.2rem; }
+.portfolio-review-brief { padding-top: 1.3rem; }
+.portfolio-anchor-forward { border-top: 1px solid var(--rule); padding-block: .75rem; }
+.portfolio-anchor-forward h2 { font: 700 1.1rem/1.4 var(--serif); margin: 0; }
+.portfolio-anchor-forward p { margin: .25rem 0 0; font: .9rem/1.5 var(--sans); color: var(--muted); }
+@media (max-width: 680px) {
+  .portfolio-featured-grid { grid-template-columns: 1fr; }
+}
