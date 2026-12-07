@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Helpers — Volunteer Coordination | Anabhayan Ahruran</title>
+    <link rel="stylesheet" href="../../../site.css" />
+    <script defer src="../../../portfolio/navigation.js" data-home="../../../"></script>
+    <script defer src="../../../portfolio/editorial.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-06">December 6, 2026</time></div>
+        <div>
+          <button class="command-trigger" type="button" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K" hidden>Search <kbd>Ctrl K</kbd></button>
+          <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        </div>
+      </div>
+      <a class="publication-name" href="../../../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" hidden>Menu</button>
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../../../">Home</a>
+          <a href="../../../portfolio/" aria-current="location">Technology</a>
+          <a href="../../../ux/">Research</a>
+          <a href="../../../about/#experience">Career</a>
+          <a href="../../../life/">Life</a>
+          <a href="../../../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="editorial article site-width" tabindex="-1">
+      <header class="editorial-title">
+        <a href="../../">All work</a>
+        <h1>Harbor Helpers — Volunteer Coordination</h1>
+        <p>A volunteer intake redesign that puts shift availability and pending status in view.</p>
+        <p class="article-meta">IS218 Group Customer Studio &middot; Flask and SQLite</p>
+      </header>
+      <div class="editorial-prose">
+        <section>
+          <h2>Project overview and customer problem</h2>
+          <p>Harbor Helpers is a fictional volunteer organization with three shifts and limited capacity. Volunteers need to compare open places before requesting a shift and understand that a pending request reserves no place. Coordinators need a queue where they can confirm or decline requests without overbooking.</p>
+        </section>
+        <section>
+          <h2>My role as Member A</h2>
+          <p>I owned the volunteer intake redesign, availability display, field-level validation feedback, and intake tests. I also cross-reviewed the coordinator dashboard. I built on the team’s Flask and SQLite baseline and retained its submission and pending-receipt workflow.</p>
+        </section>
+        <section>
+          <h2>Volunteer intake design comparison</h2>
+          <p>The original dropdown was compact and familiar, but users had to open it to see the choices, and it showed no availability. I replaced it with a bordered group of three native radio controls so volunteers can compare shifts and remaining places before choosing. The new design shares the project masthead and uses forest green controls, a sage selection state, and an off-white background. The visible choices take more vertical space on phones and require an aggregate database read.</p>
+        </section>
+        <section>
+          <h2>Database-backed availability and validation</h2>
+          <p>Flask reads each shift’s capacity and approved-request count from SQLite. The page subtracts approved requests from capacity. Pending requests leave availability unchanged, and full shifts remain selectable because a volunteer can still request review. A valid submission creates a pending receipt and appears in the coordinator queue. The route checks CSRF, the store validates the shift and fictional label, and duplicate requests leave storage unchanged. On a validation error, the form preserves entered values and associates the server message with the relevant control.</p>
+        </section>
+        <section>
+          <h2>Mobile and keyboard accessibility</h2>
+          <p>The choices stack on narrow screens. Native radios support Tab and arrow-key selection without JavaScript. Chromium checks at 390 and 1280 pixels covered visible focus, keyboard submission, and error recovery. The final captures showed all three choices with no horizontal overflow. Screen-reader verification remains open.</p>
+        </section>
+        <section>
+          <h2>Individual and team verification</h2>
+          <p>My intake revision passed 28 tests on Python 3.12.3, including 22 baseline tests, with one existing pytest fixture deprecation warning. Coverage included label boundaries, invalid and duplicate submissions, CSRF, pending and full shifts, the receipt workflow, and persisted decisions and history after reopening SQLite. Ruff lint and formatting and Prettier checks for both stylesheets passed.</p>
+          <p>The team’s integrated revision passed 73 tests. The <a href="https://github.com/dlg309/Group-Customer-Studio/blob/main/README.md#review-3">integrated build record</a> documents the full volunteer-to-coordinator lifecycle, refusal to confirm a request for a full shift, and persistence after restart.</p>
+        </section>
+        <section>
+          <h2>Team collaboration and dashboard cross-review</h2>
+          <p>Diego owned coordinator decisions and the transaction that rechecks capacity before confirming. Jasdeep owned the receipt and history work. I reviewed dashboard filters, both decision actions, and capacity accuracy. The dashboard fit at 320, 390, and 1280 pixels. I found that decisions reset focus and scroll on mobile, full shifts still offered a Confirm button that the server would refuse, and identical volunteer labels produced ambiguous accessible names. I proposed moving focus to feedback, explaining disabled confirmations while preserving the server-side check, and adding shift context to decision labels.</p>
+        </section>
+        <section>
+          <h2>Future work — weekly scheduling prototype</h2>
+          <p>The <a href="https://github.com/dlg309/Group-Customer-Studio/blob/dc8f4cf44a8aedded57950dde8538dcda1adbdfd/prototypes/harbor-week.html">standalone calendar prototype</a> uses fictional data. Volunteers can compare dated slots, and coordinators can inspect a weekly grid, filter requests by shift, and simulate decisions. The mobile coordinator view shows one day at a time. The prototype has no Flask or database integration. If approved, the next step is to add start and end timestamps and serve both views from a shared weekly query.</p>
+        </section>
+        <section>
+          <h2>AI assistance and outstanding human review</h2>
+          <p>AI assisted with the redesign, implementation, tests, and documentation. Screen-reader checks and a real classmate’s task-based review remain open. The peer record still needs an observed task, a linked issue, a meaningful fix, and an observed retry. Simulated customer acceptance, team revision selection, teammate responses to the dashboard findings, and my review of Diego’s State-pattern comparison are also pending.</p>
+        </section>
+      </div>
+      <section class="artifact-section" aria-labelledby="harbor-evidence">
+        <h2 id="harbor-evidence">Project and verification links</h2>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio">Project repository</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/pull/3">Volunteer intake PR #3</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/actions/runs/47724838312">Intake CI</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/actions/runs/47737305810">Integrated CI from the handoff</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/actions/runs/47737019540">Integrated CI from the team record</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/blob/dc8f4cf44a8aedded57950dde8538dcda1adbdfd/MEMBER-A-HANDOFF.md">Member A handoff</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/blob/dc8f4cf44a8aedded57950dde8538dcda1adbdfd/tests/test_intake.py">Intake regression tests</a></p>
+        <p><a href="https://github.com/dlg309/Group-Customer-Studio/blob/dc8f4cf44a8aedded57950dde8538dcda1adbdfd/customer-kit/CUSTOMER-NOTES.md">Customer notes</a></p>
+      </section>
+      <nav class="article-neighbors" aria-label="More articles">
+        <a href="../iron-flight/"><span>Previous</span>Iron Flight</a>
+        <a href="../alpfa-njit-app/"><span>Next</span>ALPFA NJIT mobile app</a>
+      </nav>
+    </main>
+    <footer class="site-footer site-width">
+      <a class="site-mark" href="../../../">Anabhayan Ahruran</a>
+      <div class="footer-links">
+        <a href="../../../about/#experience">R&eacute;sum&eacute;</a>
+        <a href="https://github.com/AnabhayanA">GitHub</a>
+        <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a>
+        <a href="mailto:aahruran@gmail.com">Email</a>
+      </div>
+    </footer>
+  </body>
+</html>

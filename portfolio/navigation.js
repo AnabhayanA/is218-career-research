@@ -71,6 +71,7 @@ if (trigger && typeof HTMLDialogElement !== "undefined" && typeof HTMLDialogElem
     ["Selected work", "#featured", "projects"],
     ["ALPFA NJIT mobile app", "portfolio/projects/alpfa-njit-app/", "react native expo"],
     ["Iron Flight", "portfolio/projects/iron-flight/", "game creative laboratory blender armor 3d"],
+    ["Harbor Helpers — Volunteer Coordination", "portfolio/projects/harbor-helpers/", "is218 group customer studio volunteer intake flask sqlite accessibility"],
     ["How the Cookie Crumbles", "portfolio/projects/mcnair-ai/", "mcnair ai llm privacy cookie"],
     ["OOP Calculator", "career-research/#calculator", "python tests ci evidence"],
     ["Research", "ux/", "ux case studies figma diary sleep poke sports betting fitness"],
