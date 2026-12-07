@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IS218 Review Evidence | Anabhayan Ahruran</title>
+    <link rel="stylesheet" href="../site.css" />
+    <script defer src="../portfolio/navigation.js" data-home="../"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="publication-banner">
+      <div class="publication-utility edition">
+        <div><time datetime="2026-12-02">December 2, 2026</time></div>
+        <div><a href="../about/#experience">R&eacute;sum&eacute;</a></div>
+      </div>
+      <a class="publication-name" href="../">Anabhayan Ahruran</a>
+    </header>
+    <div class="site-header">
+      <div class="site-header-inner edition">
+        <nav class="site-nav" id="main-nav" aria-label="Main navigation">
+          <a href="../">Home</a>
+          <a href="./" aria-current="page">Technology</a>
+          <a href="../ux/">Research</a>
+          <a href="../about/#experience">Career</a>
+          <a href="../life/">Life</a>
+          <a href="../about/">About</a>
+        </nav>
+      </div>
+    </div>
+    <main id="main" class="editorial site-width" tabindex="-1">
+      <header class="editorial-title">
+        <p><a href="./">← Back to projects</a></p>
+        <h1>IS218 Review Evidence</h1>
+        <p>Decisions, feedback, checks, and handoff notes behind the published portfolio.</p>
+      </header>
+            <section id="review-2" class="artifact-section" aria-labelledby="coursework">
+        <h2 id="coursework">IS218 portfolio record</h2>
+        <p><a href="./review-2.html">Review 2 layout A</a> &middot; <a href="./alternative.html">Review 2 layout B</a> &middot; <a href="../career-research/#review">Review notes</a></p>
+        <nav class="report-links" aria-label="Portfolio review sections">
+          <a href="#integrated-build">Review 3: Integrated Build</a>
+          <a href="#improve-and-hand-off">Review 4: Improve and Hand Off</a>
+        </nav>
+      </section>
+
+      <section id="integrated-build" class="artifact-section editorial-prose" aria-labelledby="integrated-title">
+        <h2 id="integrated-title">Review 3: Integrated Build</h2>
+        <p>The selected editorial layout builds on <a href="./review-2.html">Review 2 layout A</a> and keeps <a href="./alternative.html">layout B</a> available for comparison. Technical recruiters, hiring managers, and engineering teams can scan the front page by subject and open individual cases for implementation details, my role, and evidence. Plain-language summaries lead into technical details so readers can choose how far to go.</p>
+        <ul class="link-list">
+          <li><a href="../">Portfolio home</a>, <a href="https://github.com/AnabhayanA/is218-career-research">portfolio source</a>, and <a href="../about/#experience">web r&eacute;sum&eacute;</a></li>
+          <li><a href="./projects/iron-flight/">Iron Flight creative case study</a>. I worked on the prototype, flight controls, and Blender-to-browser asset pipeline, with AI assistance. The exhibit now uses the same Mark III V004 GLB as the local Midtown game.</li>
+          <li><a href="./projects/harbor-helpers/">Harbor Helpers — Volunteer Coordination</a>. I redesigned volunteer intake and cross-reviewed the coordinator dashboard.</li>
+          <li><a href="../career-research/#calculator">Calculator source, tests, and CI evidence</a> and <a href="../creative-research/#spec">Creative SPEC</a></li>
+        </ul>
+        <p>The career research intro now gives my name, role, and a direct portfolio link. See <a href="#improve-and-hand-off">Review 4</a> for the reviewer task, verification, and remaining steps.</p>
+        <h3 id="customer-studio">IS218 Group Customer Studio</h3>
+        <p>The <a href="./projects/harbor-helpers/">Harbor Helpers case study</a> documents my Member A contribution, the team’s integrated build, and the human review still pending.</p>
+      </section>
+
+      <section id="improve-and-hand-off" class="artifact-section editorial-prose" aria-labelledby="handoff-title">
+        <h2 id="handoff-title">Review 4: Improve and Hand Off</h2>
+        <p>Due <time datetime="2026-12-06T23:59:00-05:00">December 6 at 11:59 p.m. Eastern</time>.</p>
+        <p><a href="../">Portfolio home</a> &middot; <a href="https://github.com/AnabhayanA/is218-career-research">Repository</a> &middot; <a href="./projects/iron-flight/">Creative case study</a> &middot; <a href="#customer-studio">Group case study evidence</a></p>
+        <h3>Classmate feedback</h3>
+        <p>In <a href="https://github.com/AnabhayanA/is218-career-research/issues/1">GitHub Issue #1</a>, dlg309 reported that the career research introduction referred to “an NJIT student.” They followed Projects to identify the author. The masthead in the current checkout already contained my name. The fix in <code>career-research/index.html</code> adds my full name, NJIT Information Systems and McNair roles, and a portfolio link directly below the title. <code>site.css</code> styles the byline, and this page records the change.</p>
+        <h3>Verification</h3>
+        <p id="review-verification">In Chromium, the byline and portfolio link were visible near the research title at 390 and 1440 pixels. At both widths, Tab reached the link, focus was visible, and Enter opened the portfolio. The 390-pixel touch emulation also opened it by tap. The site sweep covered 24 pages at 320, 390, 768, and 1440 pixels and found no horizontal overflow, broken images, or browser errors. Both review anchors resolved. Physical phone testing is pending.</p>
+        <h3>Reviewer retry</h3>
+        <p>Starting from the career research homepage, identify the author, understand their role and locate their portfolio without navigating through unrelated pages. <strong>Status: pending dlg309’s response.</strong></p>
+        <h3>Handoff</h3>
+        <ol class="link-list">
+          <li>Serve the repository root with <code>python -m http.server 3000 --bind ::1</code>. Open this page at <code>/portfolio/</code> and review both sections.</li>
+          <li>The <a href="./projects/harbor-helpers/">Customer Studio case study</a> is published. Verify on a physical phone and record dlg309’s retry when it happens.</li>
+          <li>Verify the published review links and preserve their evidence for submission.</li>
+        </ol>
+        <p><a href="../PORTFOLIO_RECORD.md">Portfolio planning record</a> &middot; <a href="../CONTENT_AUDIT.md">Source audit and verification log</a></p>
+      </section>
+
+    </main>
+    <footer class="site-footer site-width">
+      <a class="site-mark" href="../">Anabhayan Ahruran</a>
+      <div class="footer-links">
+        <a href="./">Projects</a>
+        <a href="https://github.com/AnabhayanA">GitHub</a>
+        <a href="https://www.linkedin.com/in/anabhayan-ahruran2027/">LinkedIn</a>
+      </div>
+    </footer>
+  </body>
+</html>
