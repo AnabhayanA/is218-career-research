@@ -10,6 +10,8 @@
       {"imports":{"three":"../../assets/iron-flight/three/build/three.module.js"}}
     </script>
     <script type="module" src="../../assets/iron-flight/viewer-entry.js"></script>
+    <link rel="stylesheet" href="../../assets/iron-flight/demo.css" />
+    <script defer src="../../assets/iron-flight/demo.js"></script>
     <script defer src="../../../portfolio/editorial.js"></script>
   </head>
   <body>
@@ -45,6 +47,30 @@
         <a href="#armor">Explore the Blender model</a>
         <p class="article-meta">Creative engineering &middot; Three.js and Blender</p>
       </header>
+      <section class="artifact-section iron-demo" aria-labelledby="iron-demo-title">
+        <h2 id="iron-demo-title">Play Iron Flight</h2>
+        <div class="iron-demo-actions">
+          <a class="iron-demo-primary" href="https://anabhayana.github.io/iron-flight-game/">Try the Game</a>
+          <a href="https://github.com/AnabhayanA/iron-flight-game">View Source Code</a>
+        </div>
+        <p>These are simulated profiles for the GitHub Pages demo. Flight Trial results stay in this browser, separately for each pilot. The public demo has no server sign-in or sync.</p>
+        <p>On a device with a keyboard, choose a pilot and open <strong>Flight Trials</strong>. Press <strong>F</strong> to take off, hold <strong>Space</strong> to climb, then press <strong>F</strong> to land inside the ring. Select <strong>Save Result</strong> and open <strong>Browser Demo History</strong> to see your run.</p>
+        <div class="iron-demo-pilots">
+          <section class="demo-pilot" aria-label="Pilot A">
+            <h3>Pilot A</h3>
+            <p>Email <code id="pilot-a-email">pilot-a@example.test</code> <button type="button" data-copy-demo="pilot-a-email" aria-label="Copy Pilot A email">Copy</button></p>
+            <p>Password <code id="pilot-a-password">Midtown-Pilot-A-218!</code> <button type="button" data-copy-demo="pilot-a-password" aria-label="Copy Pilot A password">Copy</button></p>
+            <a href="https://anabhayana.github.io/iron-flight-game/demo/?pilot=a">Play as Pilot A</a>
+          </section>
+          <section class="demo-pilot" aria-label="Pilot B">
+            <h3>Pilot B</h3>
+            <p>Email <code id="pilot-b-email">pilot-b@example.test</code> <button type="button" data-copy-demo="pilot-b-email" aria-label="Copy Pilot B email">Copy</button></p>
+            <p>Password <code id="pilot-b-password">Midtown-Pilot-B-218!</code> <button type="button" data-copy-demo="pilot-b-password" aria-label="Copy Pilot B password">Copy</button></p>
+            <a href="https://anabhayana.github.io/iron-flight-game/demo/?pilot=b">Play as Pilot B</a>
+          </section>
+        </div>
+        <p id="iron-demo-status" role="status"></p>
+      </section>
       <div class="editorial-prose">
         <section>
           <h2>The problem</h2>
