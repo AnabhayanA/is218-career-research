@@ -7,6 +7,8 @@
     <link rel="stylesheet" href="../../../site.css" />
     <script defer src="../../../portfolio/navigation.js" data-home="../../../"></script>
     <script defer src="../../../portfolio/editorial.js"></script>
+    <link rel="stylesheet" href="../../assets/iron-flight/demo.css?v=2" />
+    <script defer src="../../assets/iron-flight/demo.js?v=2"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -37,9 +39,48 @@
       <header class="editorial-title">
         <a href="../../">All work</a>
         <h1>Harbor Helpers — Volunteer Coordination</h1>
-        <p>A volunteer intake redesign that puts shift availability and pending status in view.</p>
+        <p>Volunteer intake, weekly scheduling, and request tracking for a fictional community organization.</p>
+        <a href="#harbor-demo">Try the live demo</a>
         <p class="article-meta">IS218 Group Customer Studio &middot; Flask and SQLite</p>
       </header>
+      <section class="artifact-section iron-demo" id="harbor-demo" aria-labelledby="harbor-demo-title">
+        <h2 id="harbor-demo-title">Try Harbor Helpers</h2>
+        <div class="iron-demo-actions">
+          <a class="iron-demo-primary" href="https://dlg309.github.io/Group-Customer-Studio/">Open the demo and sign in</a>
+        </div>
+        <h3 class="demo-credentials-title">Public demo credentials</h3>
+        <p class="demo-note">Sign-in is simulated, and requests stay in your browser. Copy the credentials below or use <strong>Autofill</strong> on the demo sign-in page.</p>
+        <div class="iron-demo-pilots">
+          <section class="demo-pilot" aria-labelledby="volunteer-demo-title">
+            <h4 id="volunteer-demo-title">Volunteer</h4>
+            <dl class="demo-credentials">
+              <div class="demo-field">
+                <dt>Email</dt>
+                <dd><code id="volunteer-demo-email">volunteer@harbor.example</code><button type="button" data-copy-demo="volunteer-demo-email" aria-label="Copy volunteer email">Copy</button></dd>
+              </div>
+              <div class="demo-field">
+                <dt>Password</dt>
+                <dd><code id="volunteer-demo-password">HarborVolunteer26!</code><button type="button" data-copy-demo="volunteer-demo-password" aria-label="Copy volunteer password">Copy</button></dd>
+              </div>
+            </dl>
+          </section>
+          <section class="demo-pilot" aria-labelledby="coordinator-demo-title">
+            <h4 id="coordinator-demo-title">Coordinator</h4>
+            <dl class="demo-credentials">
+              <div class="demo-field">
+                <dt>Email</dt>
+                <dd><code id="coordinator-demo-email">coordinator@harbor.example</code><button type="button" data-copy-demo="coordinator-demo-email" aria-label="Copy coordinator email">Copy</button></dd>
+              </div>
+              <div class="demo-field">
+                <dt>Password</dt>
+                <dd><code id="coordinator-demo-password">HarborCoordinator26!</code><button type="button" data-copy-demo="coordinator-demo-password" aria-label="Copy coordinator password">Copy</button></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+        <p id="iron-demo-status" role="status"></p>
+        <p class="demo-instructions">Request a time slot as the volunteer, switch to the coordinator to review it, then sign back in as the volunteer to see the decision in <strong>My Requests</strong>.</p>
+      </section>
       <div class="editorial-prose">
         <section>
           <h2>Project overview and customer problem</h2>
@@ -71,8 +112,9 @@
           <p>Diego owned coordinator decisions and the transaction that rechecks capacity before confirming. Jasdeep owned the receipt and history work. I reviewed dashboard filters, both decision actions, and capacity accuracy. The dashboard fit at 320, 390, and 1280 pixels. I found that decisions reset focus and scroll on mobile, full shifts still offered a Confirm button that the server would refuse, and identical volunteer labels produced ambiguous accessible names. I proposed moving focus to feedback, explaining disabled confirmations while preserving the server-side check, and adding shift context to decision labels.</p>
         </section>
         <section>
-          <h2>Future work — weekly scheduling prototype</h2>
-          <p>The <a href="https://github.com/dlg309/Group-Customer-Studio/blob/dc8f4cf44a8aedded57950dde8538dcda1adbdfd/prototypes/harbor-week.html">standalone calendar prototype</a> uses fictional data. Volunteers can compare dated slots, and coordinators can inspect a weekly grid, filter requests by shift, and simulate decisions. The mobile coordinator view shows one day at a time. The prototype has no Flask or database integration. If approved, the next step is to add start and end timestamps and serve both views from a shared weekly query.</p>
+          <h2>From prototype to weekly scheduling</h2>
+          <p>I prototyped the weekly calendar and integrated it into the project with AI assistance. Volunteers select a date and time slot, and coordinators see overlapping requests side by side above the decision queue. The public demo adds simulated accounts and My Requests, while the Flask app reads scheduled requests from SQLite.</p>
+          <p><a href="https://github.com/dlg309/Group-Customer-Studio/pull/13">Scheduling integration and release PR #13</a> &middot; <a href="https://github.com/dlg309/Group-Customer-Studio/blob/main/prototypes/harbor-week.html">Original calendar prototype</a></p>
         </section>
         <section>
           <h2>AI assistance and outstanding human review</h2>
